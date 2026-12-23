@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2aabee">
+<title>KM Messenger</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+
+<section id="auth">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="card">
+    <img class="logo" src="logo.png" alt="KM Messenger logo">
+    <p class="tag">Private, secure &amp; Fast</p>
+    <div id="note" class="note" hidden></div>
+
+    <form data-v="login">
+      <h2>Log in</h2>
+      <input name="login" placeholder="Email or user ID" required autocomplete="username">
+      <input name="password" type="password" placeholder="Password" required autocomplete="current-password">
+      <button class="btn">Log in</button>
+      <p class="links"><a data-go="forgot">Forgot password?</a><a data-go="signup">Create account</a></p>
+    </form>
+
+    <form data-v="signup" hidden>
+      <h2>Create account</h2>
+      <input name="email" type="email" placeholder="Email" required autocomplete="email">
+      <input name="username" placeholder="Choose a user ID (letters, numbers, _)" required pattern="[A-Za-z0-9_]{3,30}" autocomplete="off">
+      <input name="password" type="password" placeholder="Password (8+ characters)" required minlength="8" autocomplete="new-password">
+      <input name="confirm" type="password" placeholder="Confirm password" required minlength="8" autocomplete="new-password">
+      <button class="btn">Send verification code</button>
+      <p class="fine">By creating an account you agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</p>
+      <p class="links"><a data-go="login">I already have an account</a></p>
+    </form>
+
+    <form data-v="verify" hidden>
+      <h2>Verify your email</h2>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="code" placeholder="6-digit code" required inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      <button class="btn">Verify</button>
+      <p class="links"><a id="resend">Resend code</a><a data-go="login">Back to log in</a></p>
+    </form>
+
+    <form data-v="forgot" hidden>
+      <h2>Reset password</h2>
+      <input name="email" type="email" placeholder="Your account email" required>
+      <button class="btn">Send reset code</button>
+      <p class="links"><a data-go="login">Back to log in</a></p>
+    </form>
+
+    <form data-v="reset" hidden>
+      <h2>Choose a new password</h2>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="code" placeholder="6-digit code" required inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      <input name="password" type="password" placeholder="New password (8+ characters)" required minlength="8" autocomplete="new-password">
+      <button class="btn">Save new password</button>
+      <p class="links"><a data-go="login">Back to log in</a></p>
+    </form>
+  </div>
+</section>
+
+<main id="app" hidden>
+  <aside id="side"><div class="sin">
+    <header class="sh">
+      <button id="me" class="ava" title="Profile"></button>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="Search" autocomplete="off" aria-label="Search users">
+        <button id="qx" aria-label="Clear search">&#10005;</button>
+      </div>
+      <button id="lk" title="Lock now" aria-label="Lock now"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+      <button id="out" title="Log out" aria-label="Log out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v16h-5"/><path d="M15 12H3"/><path d="m7 8-4 4 4 4"/></svg></button>
+    </header>
+    <div id="list"></div>
+    <div id="res" hidden></div>
+  </div></aside>
+
+  <section id="chat">
+    <div id="empty"><img src="logo.png" alt=""><p>Select a chat or search for someone to start messaging</p></div>
+    <div id="pane" hidden>
+      <header class="ch">
+        <button id="back" aria-label="Back">&#8592;</button>
+        <div class="aw"><div id="pa" class="ava"></div><i id="pdot" class="dot-on" hidden></i></div>
+        <div class="who"><b id="pn"></b><small id="ps"></small></div>
+        <span id="cnt" class="cntp" title="Messages in this chat"></span>
+        <button id="tmr" class="ib" title="Disappearing messages" aria-label="Disappearing messages"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></button>
+        <button id="dch" class="ib" title="Delete chat" aria-label="Delete chat"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+      </header>
+      <div id="tbar" hidden></div>
+      <div id="pin" hidden></div>
+      <div id="mw">
+        <div id="msgs"></div>
+        <button id="down" hidden aria-label="Go to latest message" title="Latest message"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><i id="dn" hidden></i></button>
+      </div>
+      <div id="rb" hidden></div>
+      <div id="up" hidden>
+        <div id="uth"></div>
+        <div class="um"><b id="un"></b><small id="us"></small></div>
+        <button id="uo" class="chipb" hidden title="Recipient can open it only once"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/><path d="M10 9.5 12 8v8"/></svg>View once</button>
+        <button id="ux" aria-label="Remove attachment">&#10005;</button>
+      </div>
+      <footer class="cb">
+        <label class="clip" title="Attach photo, video, document"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><input type="file" id="file" hidden></label>
+        <div id="vr"><button id="vx" aria-label="Cancel recording" title="Cancel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button><span class="dot"></span><span id="vt">0:00</span><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <textarea id="inp" rows="1" placeholder="Message" aria-label="Message"></textarea>
+        <button id="mic" aria-label="Record voice note" title="Voice note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></button>
+        <button id="snd" hidden aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div id="menu" hidden></div>
+<div id="tpop" hidden></div>
+<div id="dlg" class="modal" hidden><div class="mc"><h3 id="dt"></h3><p id="dd" class="mut"></p><div id="do" class="dopts"></div></div></div>
+<div id="vw" hidden><button id="vwx" aria-label="Close">&#10005;</button><div id="vwb"></div><p>View once &middot; this will be deleted when you close it</p></div>
+<div id="pv" class="modal" hidden>
+  <div class="mc">
+    <button id="pvx" class="x" aria-label="Close">&#10005;</button>
+    <div id="pvb" class="ava huge"></div>
+    <h3 id="pvn"></h3><p id="pvs" class="mut"></p>
+  </div>
+</div>
+<div id="prof" class="modal" hidden>
+  <div class="mc">
+    <button id="px" class="x" aria-label="Close">&#10005;</button>
+    <div id="pbig" class="ava big"></div>
+    <h3 id="pu"></h3><p id="pe" class="mut"></p>
+    <div class="sec">
+      <h4>Privacy lock</h4>
+      <label>Auto-lock after no activity for
+        <select id="lks"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="900">15 minutes</option><option value="0">Never</option></select>
+      </label>
+      <details>
+        <summary>Decoy password</summary>
+        <p class="mut small">A second password. If it is entered at login or on the lock screen, a fake error page is shown instead of your chats. Your real password still opens the app as normal.</p>
+        <input id="dcur" type="password" placeholder="Your current password" autocomplete="off">
+        <input id="dnew" type="password" placeholder="Decoy password (6+ characters)" autocomplete="off">
+        <select id="dpg"><option value="504">Show 504 Gateway Time-out</option><option value="502">Show 502 Bad Gateway</option><option value="404">Show 404 Not Found</option></select>
+        <div class="row"><button class="btn s" id="dsave">Save decoy</button><button class="btn s ghost" id="drem">Remove</button></div>
+        <p id="dmsg" class="mut small"></p>
+      </details>
+    </div>
+    <div class="row">
+      <label class="btn s" id="pchg">Change photo<input type="file" id="pf" accept="image/*" hidden></label>
+      <button class="btn s ghost" id="pr">Remove photo</button>
+    </div>
+  </div>
+</div>
+
+<div id="lock" hidden>
+  <div class="lc">
+    <img src="logo.png" alt="">
+    <div id="lav" class="ava big"></div>
+    <h2 id="lname"></h2>
+    <p class="mut">Session locked. Enter your password to continue.</p>
+    <form id="lform"><input id="lpw" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn">Unlock</button></form>
+    <p id="lerr" class="lerr" hidden></p>
+    <a id="lout">Log out</a>
+  </div>
+</div>
+<script src="app.js?v=16"></script>
+</body>
+</html>

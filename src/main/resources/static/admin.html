@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KM Messenger Admin</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--sky:#2aabee;--sky2:#1b8fd0;--skyl:#e6f4fd;--ink:#0f2a3d;--mut:#6b8499;--line:#e3eef6}
+*{box-sizing:border-box;margin:0}
+body{font:14.5px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f6fbff;min-height:100vh}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:7px 12px;background:var(--skyl);color:var(--sky2);font-weight:600}
+button:hover{background:#d3ecfb}
+input{font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;outline:0;background:#fff;width:100%}
+input:focus{border-color:var(--sky)}
+.btn{background:linear-gradient(135deg,var(--sky),var(--sky2));color:#fff;padding:12px;border-radius:12px;width:100%}
+.btn:hover{background:linear-gradient(135deg,var(--sky2),var(--sky2))}
+#login{max-width:380px;margin:0 auto;padding:60px 20px;text-align:center;background:#fff;min-height:100vh}
+#login img{width:150px;mix-blend-mode:multiply}
+#login form{display:grid;gap:12px;margin-top:14px;text-align:left}
+.tag{color:var(--sky2);font-weight:600}
+.note{background:#fff;border:1.5px solid #e5383b;color:#b3202a;padding:10px 14px;border-radius:12px;margin-top:12px;font-size:14px}
+header{display:flex;align-items:center;gap:12px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+header img{height:38px;mix-blend-mode:multiply}
+header b{color:var(--sky2);font-size:17px}.sp{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:24px;color:var(--sky2)}.stat span{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:6px;margin:22px 0 12px}
+.tabs button{background:#fff;border:1px solid var(--line)}.tabs .on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:1000px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:13px;background:#fbfdff}
+tr:last-child td{border-bottom:0}
+small{color:var(--mut)}.act{display:flex;gap:6px;flex-wrap:wrap}
+.red{background:#ffe9ea;color:#d12d36}.red:hover{background:#ffd5d8}
+.live{color:#1a9b4f;font-weight:600}.bad{color:#d12d36;font-weight:600}.warn{color:#c27a00}
+.hint{color:var(--mut);font-size:13px;margin-top:8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;display:grid;gap:8px}
+.fx{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx input{width:auto;flex:1 1 150px;padding:9px 12px}
+.fx label{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:13px}
+.fx select{padding:9px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit}
+.modal{position:fixed;inset:0;background:rgba(15,42,61,.45);display:grid;place-items:center;z-index:30;padding:16px}
+.mc2{background:#fff;border-radius:16px;width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.mh{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+#tb{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:#eaf5fc}
+.tm{max-width:78%;padding:6px 10px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,42,61,.12);word-break:break-word}
+.tm.r{align-self:flex-end;background:#d3ecfb}
+.tm small{display:block;color:var(--mut);font-size:11.5px}
+.tm .who{color:var(--sky2);font-weight:600}
+.tm a{color:var(--sky2);font-weight:600}
+.perm{display:flex;gap:4px;flex-wrap:wrap;min-width:200px}
+.chip{padding:4px 10px;border-radius:14px;font-size:12px;background:#f1f5f8;color:var(--mut)}
+.chip.on{background:var(--skyl);color:var(--sky2)}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <img src="logo.png" alt="KM Messenger">
+  <p class="tag">Admin console</p>
+  <div id="err" class="note" hidden></div>
+  <form id="lf">
+    <input name="login" placeholder="Admin email" required autocomplete="username">
+    <input name="password" type="password" placeholder="Password" required autocomplete="current-password">
+    <button class="btn">Log in</button>
+  </form>
+</div>
+
+<div id="dash" hidden>
+  <header>
+    <img src="logo.png" alt=""><b>KM Admin</b><span class="sp"></span>
+    <button id="ref">Refresh</button><button id="lo">Log out</button>
+  </header>
+  <div class="wrap">
+    <div id="stats" class="stats"></div>
+    <nav class="tabs"><button data-t="users" class="on">Users</button><button data-t="convs">Conversations</button><button data-t="files">Files &amp; media</button><button data-t="audit">Audit log</button></nav>
+
+    <section id="t-users">
+      <input id="uq" placeholder="Search by user ID or email">
+      <p class="hint">Permissions: highlighted = allowed, grey = blocked. <b>Media</b> = attach and voice buttons, <b>Delete</b> = deleting messages and chats, <b>Timer</b> = disappearing messages, <b>Photo</b> = changing the profile picture.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>User</th><th>Verified</th><th>Last seen</th><th>Sent / received</th><th>Files</th><th>Status</th><th>Permissions</th><th>Actions</th></tr></thead>
+        <tbody id="ub"></tbody>
+      </table></div>
+    </section>
+
+    <section id="t-convs" hidden>
+      <p class="hint">Opening or exporting a conversation is recorded in the Audit log. Use this only for safety and moderation.</p>
+      <div class="act" style="margin-bottom:10px"><button id="ex-all-csv">Export all conversations (CSV)</button><button id="ex-all-json">Export all (JSON)</button></div>
+      <input id="cq" placeholder="Search conversations by user ID">
+      <div class="panel"><b>Export messages</b>
+        <div class="fx">
+          <input id="ex-user" placeholder="User ID (optional)"><input id="ex-with" placeholder="With user ID (optional)">
+          <label>From <input type="date" id="ex-from"></label><label>To <input type="date" id="ex-to"></label>
+          <select id="ex-fmt"><option value="csv">CSV</option><option value="json">JSON</option></select>
+          <button id="ex-go">Export</button>
+        </div>
+        <small>Leave everything empty to export all messages. Max 100,000 rows.</small>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Users</th><th>Messages</th><th>Last activity</th><th>Actions</th></tr></thead>
+        <tbody id="cb"></tbody>
+      </table></div>
+    </section>
+
+    <section id="t-audit" hidden>
+      <p class="hint">Every conversation view, export and admin action is recorded here. Entries cannot be edited from the dashboard.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>Details</th></tr></thead>
+        <tbody id="ab"></tbody>
+      </table></div>
+    </section>
+
+    <section id="t-files" hidden>
+      <p class="hint">Showing the latest 100 files. Only file details are shown; message text is not available to admins.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Date</th><th>From → To</th><th>File</th><th>Type</th><th>Size</th><th></th></tr></thead>
+        <tbody id="fb"></tbody>
+      </table></div>
+    </section>
+  </div>
+</div>
+
+<div id="thr" class="modal" hidden>
+  <div class="mc2">
+    <div class="mh"><b id="tt"></b><span class="sp"></span><button id="tcsv">CSV</button><button id="tjson">JSON</button><button id="tx" aria-label="Close">&#10005;</button></div>
+    <div id="tb"></div>
+  </div>
+</div>
+<script src="admin.js?v=16"></script>
+</body>
+</html>
