@@ -300,7 +300,7 @@ function choose(title, desc, opts) {
 }
 
 /* ---------------- message actions: hover toolbar + click menu ---------------- */
-const EM = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+const EM = ['\uD83D\uDC4D', '\u2764\uFE0F', '\uD83D\uDE02', '\uD83D\uDE2E', '\uD83D\uDE22', '\uD83D\uDE4F'];
 function tools(m) {
   const canDel = !me.perms || me.perms.delete !== false;
   return `<div class="hv">${EM.map(x => `<button data-a="react" data-e="${x}" title="React">${x}</button>`).join('')}<i></i>
