@@ -239,7 +239,7 @@ function bubble(m) {
     if (m.once || m.file) h += mediaHtml(m);
     if (m.body) h += `<div class="t">${esc(m.body).replace(/\n/g, '<br>')}</div>`;
   }
-  h += `<div class="meta">${m.pinned && !m.deleted ? '📌' : ''}${m.ttl && !m.deleted ? `<span class="tt" title="Disappearing message">${ic('clock', 13)}</span>` : ''}<span>${time(m.created)}</span>${mine && !m.deleted ? `<span class="tk ${m.read_at ? 'seen' : ''}" title="${m.read_at ? 'Seen' : 'Sent'}">${m.read_at ? '✓✓' : '✓'}</span>` : ''}</div>`;
+  h += `<div class="meta">${m.pinned && !m.deleted ? '📌' : ''}${m.ttl && !m.deleted ? `<span class="tt" title="Disappearing message">${ic('clock', 13)}</span>` : ''}<span>${time(m.created)}</span>${mine && !m.deleted ? `<span class="tk ${m.read_at ? 'seen' : ''}" title="${m.read_at ? 'Seen' : 'Sent'}">${m.read_at ? 'u2713u2713' : 'u2713'}</span>` : ''}</div>`;
   if (m.reaction && !m.deleted) h += `<span class="rx">${m.reaction}</span>`;
   d.innerHTML = h;
   if (!m.deleted) d.insertAdjacentHTML('beforeend', tools(m));
@@ -367,7 +367,7 @@ function drawPop() {
   const p = $('#tpop');
   p.innerHTML = `<label class="sw"><span><b>Disappearing messages</b><small>${ttl ? 'On · ' + ttlLabel(ttl) : 'Off'}</small></span><input type="checkbox" id="tsw" ${ttl ? 'checked' : ''}><i></i></label>
     <p class="mut tn">New messages in this chat disappear after the chosen time once they are read.</p>
-    <div class="tl">${TT.map(([v, l]) => `<button data-v="${v}" class="${ttl === v ? 'on' : ''}">${l}${ttl === v ? ' ✓' : ''}</button>`).join('')}</div>`;
+    <div class="tl">${TT.map(([v, l]) => `<button data-v="${v}" class="${ttl === v ? 'on' : ''}">${l}${ttl === v ? ' u2713' : ''}</button>`).join('')}</div>`;
   p.onclick = e => { e.stopPropagation(); const b = e.target.closest('.tl button'); if (b) setTtl(+b.dataset.v); };
   $('#tsw').onchange = e => setTtl(e.target.checked ? (lastTtl || 60) : 0);
 }
